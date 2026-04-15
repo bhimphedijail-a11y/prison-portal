@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prison Management System - Secure Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional inline styles for login page */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #8b0000 100%);
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Security pattern overlay */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: repeating-linear-gradient(
+                45deg,
+                rgba(0,0,0,0.1) 0px,
+                rgba(0,0,0,0.1) 2px,
+                transparent 2px,
+                transparent 8px
+            );
+            pointer-events: none;
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 420px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-box h1 {
+            color: #1e3c72;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .login-box h2 {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+            font-weight: normal;
+            border-bottom: 2px solid #8b0000;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 5px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-group label i {
+            margin-right: 8px;
+        }
+
+        .input-group input, 
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .input-group input:focus, 
+        .input-group select:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .demo-credentials {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 12px;
+            border-left: 4px solid #8b0000;
+        }
+
+        .demo-credentials p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .demo-credentials strong {
+            color: #1e3c72;
+        }
+
+        .security-badge {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 11px;
+            color: #999;
+        }
+
+        .alert {
+            padding: 10px;
+            background: #fee;
+            border: 1px solid #fcc;
+            border-radius: 5px;
+            color: #c00;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1>
+                <span>🏛️</span> 
+                Prison Record System
+                <span>⚖️</span>
+            </h1>
+            <div style="text-align: center;">
+                <h2>Secure Portal Login</h2>
+            </div>
+            
+            <div id="errorAlert" class="alert"></div>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">
+                        <i>👤</i> Username
+                    </label>
+                    <input type="text" id="username" required placeholder="Enter your username" autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">
+                        <i>🔒</i> Password
+                    </label>
+                    <input type="password" id="password" required placeholder="Enter your password">
+                </div>
+                
+                <div class="input-group">
+                    <label for="role">
+                        <i>👔</i> Role (Access Level)
+                    </label>
+                    <select id="role">
+                        <option value="warden">👑 Warden - Full System Access</option>
+                        <option value="officer">🛡️ Correctional Officer - Limited Access</option>
+                        <option value="admin">⚙️ System Administrator - User Management</option>
+                    </select>
+                </div>
+                
+                <button type="submit">
+                    🔐 Login to Portal
+                </button>
+            </form>
+            
+            <div class="demo-credentials">
+                <p><strong>📋 Demo Access Information</strong></p>
+                <p>🔑 <strong>Any password works</strong> for demo purposes</p>
+                <p>👑 <strong>Warden:</strong> username "warden" - Full access including audit logs</p>
+                <p>🛡️ <strong>Officer:</strong> username "officer" - Limited access (no audit logs)</p>
+                <p>⚙️ <strong>Admin:</strong> username "admin" - User management access</p>
+                <p style="margin-top: 8px; font-size: 11px; color: #888;">
+                    <i>⚠️ This is a demonstration system. All actions are logged for security purposes.</i>
+                </p>
+            </div>
+            
+            <div class="security-badge">
+                🔒 Secure Connection | AES-256 Encrypted | Audit Log Enabled
+            </div>
+        </div>
+    </div>
+    
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
